@@ -70,6 +70,46 @@
 @media print{.daily-report-save{display:none}}
 #earningsSummary .category-summary{grid-template-columns:repeat(auto-fit,minmax(min(175px,100%),1fr))}
 #earningsSummary .yield-list:only-child{grid-column:1/-1}
+#earningsSummary .yield-list h3{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px}
+#earningsSummary .yield-registrations{margin-left:auto;white-space:nowrap;color:var(--muted);font-weight:500}
+#earningsSummary .yield-registrations b{margin-left:4px;color:var(--blue);font-size:15px;font-variant-numeric:tabular-nums}
+.daily-report-filters{container:daily-filters / inline-size}
+.daily-amounts{flex:1 0 420px;min-width:0;max-width:100%;padding:0 5px}
+#reportAmountSummary{margin:0;container-type:inline-size}
+#reportAmountSummary .summary-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#reportAmountSummary .summary-item{display:flex;flex-direction:column;justify-content:center;min-height:46px;padding:5px 10px;border-radius:9px}
+#reportAmountSummary strong{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:1px 6px;line-height:1.35}
+#reportAmountSummary b{float:none;font-size:14px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#reportAmountSummary .summary-item span,.daily-amounts .status{font-size:11px;line-height:1.35}
+.daily-amounts .status{margin:4px 0 0;text-align:center}
+@container (max-width:610px){
+  #reportAmountSummary .summary-item{padding:5px 6px}
+  #reportAmountSummary strong{flex-direction:column;align-items:center;font-size:12px}
+  #reportAmountSummary .summary-item span{text-align:center}
+}
+@container daily-filters (max-width:1400px){
+  .daily-report-filters .btn,.daily-report-filters .bill-date-select{font-size:12px;padding:9px 7px}
+  .daily-report-filters .bill-date-select{min-width:130px}
+  .daily-report-filters #reportCategoryFilter{min-width:102px;font-size:12px}
+  .daily-report-filters #reportPicker{flex-basis:175px}
+  #reportSearch{font-size:12px}
+  .daily-report-filters #billPlatformLabel{display:none}
+  .daily-amounts{flex-basis:355px;padding:0}
+}
+@container daily-filters (max-width:1080px){
+  .daily-amounts{order:1;flex-basis:100%}
+}
+@container daily-filters (max-width:740px){
+  .daily-report-filters #reportCategoryFilter{margin-left:0}
+  .daily-report-filters #reportPicker{flex:1 1 165px}
+  #reportMatches{max-width:100%}
+}
+@container daily-filters (max-width:425px){
+  #reportAmountSummary .summary-grid{grid-template-columns:1fr;gap:4px}
+  #reportAmountSummary .summary-item{min-height:34px;padding:4px 8px}
+  #reportAmountSummary strong{flex-direction:row}
+  #reportAmountSummary .summary-item span,.daily-amounts .status{text-align:left}
+}
 #reportPicker{position:relative;flex:0 1 245px;min-width:0}
 #reportSearch{width:100%}
 #reportMatches{position:absolute;z-index:80;top:calc(100% + 5px);right:0;width:min(370px,calc(100vw - 54px));max-height:min(350px,47vh);overflow:auto;border-radius:10px;background:white;border:1px solid var(--line);box-shadow:0 9px 26px #172b4d20}
@@ -139,14 +179,14 @@
     <span class="daily-sync-label" id="reportCloudStatus">输入后自动上传</span>
     <button class="btn primary" type="button" id="saveProductDaily">保存并上传云端</button>
   </div>
-</div><div class="filter-controls daily-report-filters"><select id="billPlatformSelect" class="bill-platform-select" aria-label="账单平台" hidden></select><span id="billPlatformLabel" class="muted"></span><input id="billDateSelect" class="bill-date-select" type="date" aria-label="账单日期"><button class="btn primary" id="sendBill">发送播放器账单</button><button class="btn primary" id="sendPartnerBills">发送直播/炮台/药台账单</button><select id="reportPlatformFilter" aria-label="筛选平台" hidden></select><select id="reportCategoryFilter" aria-label="筛选类别"><option value="">全部类别</option><option value="播放器">播放器</option><option value="炮台">炮台</option><option value="直播">直播</option><option value="药台">药台</option><option value="BC产品">BC产品</option></select><div id="reportPicker">
+</div><div class="filter-controls daily-report-filters"><select id="billPlatformSelect" class="bill-platform-select" aria-label="账单平台" hidden></select><span id="billPlatformLabel" class="muted"></span><input id="billDateSelect" class="bill-date-select" type="date" aria-label="账单日期"><button class="btn primary" id="sendBill">发送播放器账单</button><button class="btn primary" id="sendPartnerBills">发送直播/炮台/药台账单</button><div class="daily-amounts" role="group" aria-label="当前筛选金额"><div id="reportAmountSummary" class="report-amount-summary"></div><div class="status">“上月余额”按广告位、月份保存；“新增预付”按日期填写。余额按日期顺序累计至当前统计日。</div></div><select id="reportPlatformFilter" aria-label="筛选平台" hidden></select><select id="reportCategoryFilter" aria-label="筛选类别"><option value="">全部类别</option><option value="播放器">播放器</option><option value="炮台">炮台</option><option value="直播">直播</option><option value="药台">药台</option><option value="BC产品">BC产品</option></select><div id="reportPicker">
   <input id="reportSearch" class="search" autocomplete="off" aria-label="搜索广告主或外显名称" aria-controls="reportMatches" aria-expanded="false" placeholder="搜索广告主或外显名称">
   <div id="reportMatches" role="group" aria-label="勾选搜索结果" hidden></div>
 </div></div>
 <div id="reportSelectionBar" hidden>
   <span id="reportChoiceNote"></span><button type="button" id="clearReportSelection">清空筛选</button><div id="reportPicked"></div>
   <span>勾选仅用于统计。行末按所在平台的广告主发送完整账单。</span>
-</div><div id="reportWarnings" class="report-warnings" role="alert"></div><div class="tablewrap" id="reportTable"></div><div id="reportAmountSummary" class="report-amount-summary"></div><div class="status">“上月余额”按广告位、月份保存；“新增预付”按日期填写。余额按日期顺序累计至当前统计日。</div></div><div class="panel"><h2>广告主余额汇总</h2><div id="advertiserSummary" class="summary-grid"></div></div></section>
+</div><div id="reportWarnings" class="report-warnings" role="alert"></div><div class="tablewrap" id="reportTable"></div></div><div class="panel"><h2>广告主余额汇总</h2><div id="advertiserSummary" class="summary-grid"></div></div></section>
 
 <section class="view" id="config"><div class="panel config-panel"><h2>平台管理</h2><form id="platformForm" class="controls"><label class="field">新增平台名称<input name="name" required placeholder="例如：平台 A"></label><button class="btn primary" type="submit">新增平台</button></form><div id="platformList" class="chips"></div></div><div class="panel config-panel"><h2>平台归并规则</h2><p class="muted">把名称不同、但实际相同的平台合并到收益汇总卡片中；不会改动产品、渠道原始记录或机器人配置。</p><form id="platformSummaryGroupForm" class="controls"><label class="field">汇总显示名<input id="platformSummaryGroupName" type="text" placeholder="例如：搬运工" required></label><label class="field">归并平台（可多选）<select id="platformSummaryGroupMembers" multiple size="4" style="min-width:240px;min-height:96px"></select><small class="muted">按住 Ctrl 多选平台</small></label><button class="btn primary" id="savePlatformSummaryGroup" type="submit">保存归并规则</button><button class="btn" id="cancelPlatformSummaryGroupEdit" type="button" hidden>取消编辑</button></form><div id="platformSummaryGroupList" class="chips"></div><div class="status" id="platformSummaryGroupStatus" role="status"></div></div><div class="panel config-panel"><h2>修改平台名称</h2><p class="muted">按生效日期更新平台名称，之前日期的记录仍显示原名称。</p><div class="controls"><label class="field">平台<select id="platformNameSelectManage"></select></label><label class="field">当前平台名称<input id="platformNameCurrentManage" type="text" readonly></label><label class="field">修改为<input id="platformNameNewManage" type="text" placeholder="输入新的平台名称"></label><label class="field">生效日期<input id="platformNameDateManage" type="date"></label><button class="btn primary" id="platformNameSaveManage" type="button">保存修改</button></div><div class="status" id="platformNameStatusManage" role="status"></div></div><div class="panel config-panel"><h2>修改广告主名</h2><p class="muted">更新所选平台下该广告主的显示名称；产品点击、余额和单价记录保留。改成平台内已有的广告主名称时，账单会合并到该名称。</p><div class="controls"><label class="field">平台<select id="advertiserRenamePlatform"></select></label><label class="field">当前广告主<select id="advertiserRenameCurrent"></select></label><label class="field">修改为<input id="advertiserRenameNew" type="text" placeholder="输入新的广告主名称"></label><button class="btn primary" id="advertiserRenameSave" type="button">保存修改</button></div><div class="status" id="advertiserRenameStatus" role="status"></div></div><div class="panel config-panel"><h2>新增广告位</h2><p class="muted">每条配置代表一个广告主下的一个外显名称；同一广告主可配置多个广告位。</p><form id="placementForm" class="formgrid"><label class="field">平台<select name="platform" required></select></label><label class="field">广告主<input name="advertiser" required placeholder="对应上传表格的客户名称"></label><label class="field">外显名称<input name="displayName" required></label><label class="field">类别<select name="category"><option>播放器</option><option>炮台</option><option>直播</option><option>药台</option><option>BC产品</option></select></label><label class="field">点击单价<input name="clickPrice" type="text" inputmode="decimal" placeholder="播放器用"></label><label class="field">暗加价格<input name="darkPrice" type="text" inputmode="decimal" placeholder="播放器用"></label><label class="field">群聊ID<input name="chatId" type="text" placeholder="Telegram 群聊 ID"></label><label class="field">关键人<input name="keyPerson" type="text" placeholder="Telegram 用户名，可带 @"></label><button class="btn primary" type="submit">保存广告位</button></form></div><div class="panel config-panel"><h2>修改广告位</h2><p class="muted">可选单个平台或全部平台；输入完整广告主名称后，选择要修改的外显名称，再手动填写新名称。</p><div class="controls"><label class="field">平台<select id="renamePlacementPlatform"></select></label><label class="field">广告主<input id="renamePlacementAdvertiser" type="text" placeholder="手动输入完整广告主名称"></label><label class="field">外显名称<select id="renamePlacementSelect" disabled><option value="">请先输入广告主</option></select></label><label class="field">生效日期<input id="renamePlacementDate" type="date"></label><label class="field">修改类别<select id="renamePlacementCategory"><option value="">保持原类别</option><option>播放器</option><option>炮台</option><option>直播</option><option>药台</option><option>BC产品</option></select></label><label class="field">修改为<input id="renamePlacementTo" type="text" placeholder="手动输入新的外显名称"></label><button class="btn primary" id="renamePlacementSave" type="button">保存修改</button></div><div class="status" id="renamePlacementStatus" role="status"></div></div><div class="panel config-panel"><div class="panel-heading"><h2>已配置广告位</h2><div class="filter-controls"><label class="field">单价生效日期<input id="priceEffectiveDate" type="date"></label><select id="configPlatformFilter" aria-label="筛选平台"></select><select id="configCategoryFilter" aria-label="筛选类别"><option value="">全部类别</option><option value="播放器">播放器</option><option value="炮台">炮台</option><option value="直播">直播</option><option value="药台">药台</option><option value="BC产品">BC产品</option></select><select id="configChatFilter" aria-label="筛选群聊配置"><option value="">群聊：全部</option><option value="configured">已配置群聊</option><option value="missing">未配置群聊</option></select><input id="configSearch" class="search" placeholder="搜索广告主或外显名称"></div></div><div class="tablewrap" id="placementTable"></div></div><div class="panel"><h2>整合平台数据</h2><p class="muted">将来源平台的产品每日统计、渠道统计、余额记录、广告位和渠道配置并入目标平台；目标平台名称保留，来源平台会从平台列表移除。</p><div class="controls merge-controls"><label class="field">来源平台<select id="mergeSourcePlatform"></select></label><span class="merge-arrow">并入</span><label class="field">目标平台（保留）<select id="mergeTargetPlatform"></select></label><button class="btn primary" id="mergePlatformBtn" type="button">整合平台数据</button></div><div class="status" id="mergePlatformStatus" role="status"></div></div></section><section class="view" id="channelReport"><div class="panel"><div class="panel-heading"><div><h2>渠道每日统计</h2><div class="muted">上传渠道报表，按渠道ID汇总PV、安装数、点击数和投入成本；同一站长可在配置中手动归并。</div></div></div><div class="controls"><label class="field">平台<select id="channelPlatformFilter"></select></label><label class="field">统计日期<input id="channelDate" type="date"></label><label class="field">上传渠道数据（.xls / .xlsx / .csv）<input id="channelUploadFile" type="file" accept=".xls,.xlsx,.xlsm,.csv"></label><button class="btn primary" id="channelUploadBtn" type="button">上传渠道统计</button></div><div class="status">读取“产品、渠道ID、渠道名称、PV、安装数、点击数、投入成本、查询日期”列；点击数取“点击数”列，不取“渠道点击数”。产品名称需与平台名称对应。</div><div class="status" id="channelUploadStatus"></div></div><div class="panel"><div class="panel-heading"><div><h2>渠道每日明细</h2><span id="channelDraftNotice" class="daily-sync-label">编辑后请点行末的“保存”上传云端</span><div class="muted" id="channelTableNote">可选择全部平台，或搜索站长/渠道名称</div></div><div class="filter-controls"><label class="field">开始日期<input id="channelQueryStart" type="date"></label><label class="field">结束日期<input id="channelQueryEnd" type="date"></label><select id="channelTablePlatform"></select><input id="channelSearch" class="search" placeholder="搜索站长或渠道名称"><button class="btn" id="exportChannelCsv" type="button">导出查询结果 CSV</button></div></div><div class="tablewrap" id="channelTable"></div></div></section><section class="view" id="channelConfig"><div class="panel"><div class="panel-heading"><h2>新增平台与渠道ID</h2><button class="btn" id="channelBotSettings" type="button">机器人配置</button><button class="btn" type="button" data-open-broadcast="channel">渠道群发消息</button><button class="btn" type="button" data-open-send-logs="channel">渠道机器人发送记录</button></div><div class="controls"><label class="field">平台<select id="channelFormPlatform"></select></label><button class="btn" id="addPlatformFromChannel" type="button">+ 新增平台</button><label class="field">渠道ID<input id="channelFormId" type="text" placeholder="输入渠道ID"></label><label class="field">渠道名称<input id="channelFormName" type="text" placeholder="输入渠道名称"></label><label class="field">站长名称<input id="channelFormOwner" type="text" placeholder="默认使用渠道名称，可手动归并"></label><label class="field">群聊ID<input id="channelFormChatId" type="text" placeholder="Telegram 群聊 ID"></label><label class="field">关键人<input id="channelFormKeyPerson" type="text" placeholder="Telegram 用户名，可带 @"></label><button class="btn primary" id="channelConfigAdd" type="button">保存渠道配置</button></div><div class="status" id="channelConfigStatus" role="status"></div></div><div class="config-dual-panels"><div class="panel"><h2>修改平台名称</h2><p class="muted">按生效日期更新平台名称，之前日期的记录仍显示原名称。</p><div class="controls"><label class="field">平台<select id="platformNameSelectChannel"></select></label><label class="field">当前平台名称<input id="platformNameCurrentChannel" type="text" readonly></label><label class="field">修改为<input id="platformNameNewChannel" type="text" placeholder="输入新的平台名称"></label><label class="field">生效日期<input id="platformNameDateChannel" type="date"></label><button class="btn primary" id="platformNameSaveChannel" type="button">保存修改</button></div><div class="status" id="platformNameStatusChannel" role="status"></div></div><div class="panel"><h2>修改渠道名称</h2><p class="muted">按生效日期修改渠道名称；该日期之前的渠道明细仍显示原名称。</p><div class="controls"><label class="field">平台<select id="channelRenamePlatform"></select></label><label class="field">渠道ID<input id="channelRenameId" type="text" placeholder="手动输入渠道ID"></label><label class="field">当前名称<input id="channelRenameCurrent" type="text" readonly></label><label class="field">修改为<input id="channelRenameNew" type="text" placeholder="输入新的渠道名称"></label><label class="field">生效日期<input id="channelRenameDate" type="date"></label><label class="field">Telegram 群聊 ID<input id="channelRenameChatId" type="text" placeholder="输入群聊 ID"></label><label class="field">关键人<input id="channelRenameKeyPerson" type="text" placeholder="@Telegram用户名"></label><button class="btn primary" id="channelRenameSave" type="button">保存修改</button></div><div class="status" id="channelRenameStatus" role="status"></div></div></div><div class="panel"><h2>平台链接与机器人提示配置</h2><p class="muted">每个平台分别配置落地页和 H5 主域名、链接格式及发送提示语；主域名修改后会同步更新对应格式。发送内容依次为“平台名————渠道名称、旧链接、新链接、@关键人 提示语”，发新旧链接时，旧链接取该渠道上一次成功发送的完整链接（含当时域名和格式）；首次发送显示暂无旧链接。格式支持 {domain}、{channelId}。</p><div class="controls"><label class="field">配置平台<select id="channelLinkPlatform"></select></label></div><div id="channelLinkSettings" class="channel-link-settings"></div><div class="status" id="channelLinkStatus" role="status"></div></div><div class="panel"><div class="panel-heading"><div><h2>已配置渠道ID</h2><div class="muted">站长名称相同的渠道会在每日明细中合并；名称有差异时可在此手动改为同一站长名称。</div></div><div class="filter-controls"><details id="channelBatchPlatform" class="batch-platform-picker"><summary id="channelBatchPlatformSummary">全部平台</summary><div id="channelBatchPlatformOptions" class="batch-platform-options"></div></details><button class="btn primary" id="channelBatchSend" type="button">发送链接</button><select id="channelConfigPlatform" aria-label="筛选平台"></select><select id="channelConfigModeFilter" aria-label="筛选连接模式"><option value="">全部模式</option><option value="landing">落地页</option><option value="h5">H5</option></select><select id="channelConfigStatusFilter" aria-label="筛选暂停状态"><option value="">全部状态</option><option value="active">未暂停</option><option value="paused">已暂停</option></select><select id="channelConfigChatFilter" aria-label="筛选群聊ID"><option value="">群聊ID：全部</option><option value="configured">已配置</option><option value="missing">未配置</option></select><input id="channelConfigSearch" class="search" placeholder="搜索渠道ID、站长或渠道名称"></div></div><div class="tablewrap" id="channelConfigTable"></div></div></section></main>
 
@@ -1144,8 +1184,9 @@ function renderEarnings(){
     if(category!=='炮台'&&category!=='直播')continue;
     const cannon=category==='炮台',groups=cannon?cannonAdv:liveDisplay;
     const name=cannon?p.advertiser:displayNameAt(p,date),key=JSON.stringify([p.platform,name]);
-    const row=groups.get(key)||{platform:p.platform,name,clicks:0,cost:0};
+    const row=groups.get(key)||{platform:p.platform,name,clicks:0,registrations:0,cost:0};
     row.clicks+=clicks;
+    row.registrations+=number(r.registrations);
     row.cost+=cost;
     groups.set(key,row);
   }
@@ -1161,14 +1202,18 @@ function renderEarnings(){
     <div class="muted">消耗 ÷ ${category}点击</div>
   </article>`).join('');
   function details(groups,category,label,title){
-    const rows=[...groups.values()].filter(x=>x.clicks>0).map(x=>`<tr>
+    const visible=[...groups.values()].filter(x=>x.clicks>0);
+    if(!visible.length)return '';
+    const registrations=visible.reduce((sum,x)=>sum+x.registrations,0);
+    const rows=visible.map(x=>`<tr>
       ${all?'<td>'+escapeHtml(names.get(x.platform))+'</td>':''}
-      <td>${escapeHtml(x.name)}</td><td>${countFmt(x.clicks)}</td><td>${money(x.cost)}</td>
+      <td>${escapeHtml(x.name)}</td><td>${countFmt(x.clicks)}</td><td>${countFmt(x.registrations)}</td><td>${money(x.cost)}</td>
       <td class="${category==='炮台'?'click-yield':''}">${rate(x.cost,x.clicks)}</td>
     </tr>`).join('');
-    if(!rows)return '';
-    const table=`<table><thead><tr>${all?'<th>平台</th>':''}<th>${label}</th><th>点击</th><th>消耗</th><th>点击收益</th></tr></thead><tbody>${rows}</tbody></table>`;
-    return `<div class="yield-list"><h3>${category} · ${title}</h3>${table}</div>`;
+    const table=`<table><thead><tr>${all?'<th>平台</th>':''}<th>${label}</th><th>点击</th><th>注册数</th><th>消耗</th><th>点击收益</th></tr></thead><tbody>${rows}</tbody></table>`;
+    return `<div class="yield-list">
+      <h3><span>${category} · ${title}</span><span class="yield-registrations">总注册数 <b>${countFmt(registrations)}</b></span></h3>
+      ${table}</div>`;
   }
   if(!cards){host.innerHTML='<div class="empty">所选平台当天暂无点击数据</div>';return}
   host.innerHTML=`<div class="earnings-banner"><span>点击收益 <small>总消耗金额 ÷ 总点击数</small></span><strong class="click-yield">${rate(totalCost,totalClicks)}</strong></div>
